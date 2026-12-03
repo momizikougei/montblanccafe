@@ -271,3 +271,60 @@ body::before {
   .hero__photo { border-width: 6px; outline-offset: 5px; }
   .story .ph, .menu-photos .ph, .cafe .ph { border-width: 5px; }
 }
+
+/* =========================================================
+   ローディング画面
+   読み込みが終わると main.js が .is-done を付けてフェードアウト
+   ========================================================= */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  color: var(--accent);
+  transition: opacity .6s ease, visibility .6s;
+}
+.loader.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.loader__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  animation: loader-in .8s ease both;
+}
+.loader__sub {
+  font-family: var(--f-logo);
+  font-size: 13px;
+  letter-spacing: .4em;
+  padding-left: .4em;
+  color: var(--ink-2);
+}
+.loader__name {
+  font-family: var(--f-logo);
+  font-size: clamp(30px, 6vw, 44px);
+  letter-spacing: .08em;
+  line-height: 1.2;
+}
+.loader__dots { display: flex; gap: 10px; margin-top: 18px; }
+.loader__dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  animation: loader-dot 1.2s ease-in-out infinite;
+}
+.loader__dots i:nth-child(2) { animation-delay: .15s; }
+.loader__dots i:nth-child(3) { animation-delay: .3s; }
+
+@keyframes loader-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes loader-dot {
+  0%, 60%, 100% { opacity: .25; transform: translateY(0); }
+  30%           { opacity: 1;   transform: translateY(-6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loader__inner, .loader__dots i { animation: none; }
+  .loader__dots i { opacity: .6; }
+}

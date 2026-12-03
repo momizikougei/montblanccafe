@@ -239,3 +239,28 @@ renderStatus();
 setInterval(renderStatus, 60 * 1000);
 watchSections();
 reveal();
+
+/* ---------------------------------------------------------
+   ローディング画面
+   ページの読み込みが終わったら消す。
+   一瞬で消えるとちらつくので最低0.8秒は表示し、
+   写真の読み込みが遅くても3.5秒で必ず消す。
+   --------------------------------------------------------- */
+(() => {
+  const loader = $(".loader");
+  if (!loader) return;
+  const start = performance.now();
+  let done = false;
+  const hide = () => {
+    if (done) return;
+    done = true;
+    const wait = Math.max(0, 800 - (performance.now() - start));
+    setTimeout(() => {
+      loader.classList.add("is-done");
+      loader.addEventListener("transitionend", () => loader.remove(), { once: true });
+    }, wait);
+  };
+  if (document.readyState === "complete") hide();
+  else window.addEventListener("load", hide, { once: true });
+  setTimeout(hide, 3500);
+})();
